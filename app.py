@@ -12,6 +12,10 @@ PAYMENTS_VERIFY_URL = "https://api.moneyunify.one/payments/verify"
 # In-memory store (OK for testing)
 PAYMENTS = {}
 
+@app.route("/ping")
+def ping():
+    return "Moneyunify_server_Running"
+    
 @app.route("/health")
 def health():
     return jsonify({"status": "ok"}), 200
@@ -88,4 +92,5 @@ def payment_status():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
 
